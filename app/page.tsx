@@ -51,7 +51,7 @@ export default function HomePage() {
           <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-400">Sentinel</div>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight md:text-3xl">Voice and CRM agent guardrails</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
-            Four production gates for Apex Longevity & Peptide Clinic. The model speaks. These checks decide whether the turn, the memo, the booking, or the outbound call is allowed to continue.
+            Four runtime gates for Apex Longevity & Peptide Clinic. The model speaks. These checks decide whether the turn, the memo, the booking, or the outbound call is allowed to continue.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
