@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Activity, BadgeCheck, GitCompare, Shield, Waypoints } from "lucide-react";
 
 const NAV = [
-  { href: "/", label: "Kernel", kicker: "00", icon: Shield },
+  { href: "/", label: "Guardrails", kicker: "00", icon: Shield },
   { href: "/budget", label: "Cent Budget", kicker: "01", icon: Activity },
   { href: "/handoff", label: "Payload Diff", kicker: "02", icon: GitCompare },
   { href: "/verification", label: "External State", kicker: "03", icon: BadgeCheck },
@@ -49,7 +49,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <div className="font-mono text-[10px] tracking-[0.22em] text-emerald-400">SENTINEL</div>
             <div className="text-lg font-semibold tracking-tight">Clinic Runtime</div>
             <div className="mt-1 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 md:block">
-              Governance kernel
+              Agent guardrails
             </div>
           </Link>
           <div className="md:mt-4">
@@ -86,7 +86,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <div className="min-w-0">
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 px-4 py-2 md:px-6">
           <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-            Peptide telehealth · voice intake · GHL calendar
+            Peptide telehealth · voice intake · CRM calendar
           </div>
           <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
             BPC-157 · TB-500 · NAD+ · TRT labs

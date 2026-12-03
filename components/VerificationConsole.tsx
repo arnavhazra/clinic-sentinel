@@ -9,7 +9,7 @@ const MODES: { id: VerifyMode; title: string; detail: string }[] = [
   {
     id: "A",
     title: "Full end-to-end verified",
-    detail: "GHL returns evt_99481a and the appointments row exists.",
+    detail: "The CRM returns evt_99481a and the appointments row exists.",
   },
   {
     id: "B",
@@ -65,7 +65,7 @@ export function VerificationConsole() {
         <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-400">Gate 03 · External state</div>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">External state verification</h1>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-zinc-400">
-          The voice agent tells Jordan Hale the Thursday 2:00 PM consult is booked. That sentence is not evidence. Status moves only after GHL or Supabase says so.
+          The voice agent tells Jordan Hale the Thursday 2:00 PM consult is booked. That sentence is not evidence. Status moves only after the CRM or Supabase says so.
         </p>
       </div>
 
