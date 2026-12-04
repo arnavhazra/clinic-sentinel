@@ -56,7 +56,7 @@ export default function HomePage() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Mark tone="pass">Outcome priced</Mark>
-          <Mark tone="idle">Zero login</Mark>
+          <Mark tone="idle">Demo mode · zero keys</Mark>
         </div>
       </div>
 
