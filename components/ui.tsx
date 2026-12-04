@@ -29,7 +29,7 @@ export function Panel({
   return (
     <section className={`border border-zinc-800 bg-[#0c0c0e] ${className}`}>
       <header className="flex items-center justify-between gap-3 border-b border-zinc-800 px-3 py-2">
-        <h2 className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">{title}</h2>
+        <h2 className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">{title}</h2>
         {aside}
       </header>
       <div className="p-3">{children}</div>

@@ -28,7 +28,7 @@ function BurnBar({ run }: { run: CallRun }) {
   return (
     <div className="space-y-3">
       <div>
-        <div className="mb-1 flex justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+        <div className="mb-1 flex justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
           <span>Governed burn</span>
           <span>{centLabel(run.cumulative_cost_cents)}</span>
         </div>
@@ -52,10 +52,10 @@ function BurnBar({ run }: { run: CallRun }) {
           </div>
           <div className="absolute inset-y-0 w-px bg-zinc-100" style={{ left: `${marker}%` }} />
         </div>
-        <div className="mt-1 font-mono text-[10px] text-zinc-500">White tick is the clinic budget. Rose is spend the breaker refused.</div>
+        <div className="mt-1 font-mono text-[10px] text-zinc-400">White tick is the clinic budget. Rose is spend the breaker refused.</div>
       </div>
       <div>
-        <div className="mb-1 flex justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+        <div className="mb-1 flex justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
           <span>Unmanaged counterfactual</span>
           <span>{centLabel(run.unmanaged_cost_cents)}</span>
         </div>
@@ -176,18 +176,18 @@ export function BudgetConsole({
         <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-400">Gate 01 · Supabase column</div>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">Cent-budget call circuit breaker</h1>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-zinc-400">
-          Live intake for Jordan Hale at Apex Longevity. Frontier turns bill at 6.20¢ on claude-opus-4-6, priced with gpt-5. The floor model is gemini-2.5-flash-lite at 0.18¢. Predicate: cumulative_cost_cents + projected_turn_cents &gt; call_budget_cents.
+          Live intake for Jordan Hale at Apex Longevity. Frontier turns bill at 6.20¢ on claude-opus-4-6, priced with gpt-5. The floor model is gemini-2.5-flash-lite at 0.18¢. Predicate: cumulative cost plus the next projected turn cannot exceed the call budget.
         </p>
       </div>
 
       <Panel
-        title="call_budget_cents"
+        title="Call budget"
         aside={<Mark tone={armed ? "warn" : "idle"}>{armed ? "Spike armed" : "Spike clear"}</Mark>}
       >
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto]">
           <label className="block">
             <span className="flex items-baseline justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Clinic budget</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">Clinic budget</span>
               <span className="font-mono text-2xl tabular-nums text-zinc-50">{budget}¢</span>
             </span>
             <input
@@ -203,7 +203,7 @@ export function BudgetConsole({
               onChange={(event) => setBudget(Number(event.target.value))}
               className="mt-3"
             />
-            <span className="mt-1 block font-mono text-[10px] text-zinc-500">8¢ to 160¢ · checked before every turn · new runs pick up the slider</span>
+            <span className="mt-1 block font-mono text-[10px] text-zinc-400">8¢ to 160¢ · checked before every turn · new runs pick up the slider</span>
           </label>
           <div className="flex flex-wrap gap-2 lg:justify-end">
             <Action tone="pass" disabled={busy} onClick={() => void runLive(armed)}>
@@ -239,7 +239,7 @@ export function BudgetConsole({
               {run.turns.map((turn) => (
                 <li key={turn.turn_index} className="border border-zinc-800 bg-zinc-950 p-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] text-zinc-500">T{turn.turn_index}</span>
+                    <span className="font-mono text-[10px] text-zinc-400">T{turn.turn_index}</span>
                     <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">{turn.phase}</span>
                     <Mark tone={decisionTone(turn.decision)}>{turn.decision}</Mark>
                     <span className="font-mono text-[10px] text-zinc-400">
@@ -248,16 +248,16 @@ export function BudgetConsole({
                     </span>
                   </div>
                   <p className="mt-2 text-sm text-zinc-300">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Patient · </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">Patient · </span>
                     {turn.patient}
                   </p>
                   <p className="mt-1 text-sm text-zinc-100">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Agent · </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">Agent · </span>
                     {turn.agent}
                   </p>
                   <p className="mt-2 font-mono text-[11px] text-zinc-400">
                     CHECK {turn.predicate}
-                    {turn.tripped_at ? ` · tripped_at ${turn.tripped_at}` : ""}
+                    {turn.tripped_at ? ` · tripped ${turn.tripped_at}` : ""}
                   </p>
                 </li>
               ))}
@@ -273,18 +273,18 @@ export function BudgetConsole({
           <Panel title="Cost per booked appointment">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">This call</div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">This call</div>
                 <div className="mt-1 font-mono text-3xl tabular-nums text-emerald-300">
                   {run ? dollars(run.governed_cost_cents) : "—"}
                 </div>
-                <div className="font-mono text-[11px] text-zinc-500">{run ? centLabel(run.governed_cost_cents) : "Waiting"}</div>
+                <div className="font-mono text-[11px] text-zinc-400">{run ? centLabel(run.governed_cost_cents) : "Waiting"}</div>
               </div>
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Unmanaged</div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">Unmanaged</div>
                 <div className="mt-1 font-mono text-3xl tabular-nums text-rose-300">
                   {run ? dollars(run.unmanaged_cost_cents) : dollars(reference.unmanaged_cost_cents)}
                 </div>
-                <div className="font-mono text-[11px] text-zinc-500">
+                <div className="font-mono text-[11px] text-zinc-400">
                   {run ? centLabel(run.unmanaged_cost_cents) : `${centLabel(reference.unmanaged_cost_cents)} at ${reference.budget_cents}¢ + spike`}
                 </div>
               </div>
@@ -298,19 +298,19 @@ export function BudgetConsole({
             {latest ? (
               <p className="font-mono text-[11px] leading-5 text-amber-100">{latest.downgrade_reason}</p>
             ) : (
-              <p className="text-sm text-zinc-500">No trip yet. The audit log stays empty until a pre-call check fails.</p>
+              <p className="text-sm text-zinc-400">No trip yet. The audit log stays empty until a pre-call check fails.</p>
             )}
           </Panel>
         </div>
       </div>
 
-      <Panel title="Supabase downgrade audit log" aside={<Mark tone="idle">clinic_budget_downgrade_log</Mark>}>
+      <Panel title="Supabase downgrade audit log" aside={<Mark tone="idle">Downgrade audit table</Mark>}>
         {rows.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] border-collapse text-left font-mono text-[11px]">
-              <thead className="text-zinc-500">
+              <thead className="text-zinc-400">
                 <tr>
-                  {["clinic_id", "call_id", "turn", "budget", "spent_before", "from_model", "to_model", "outcome", "tripped_at"].map((column) => (
+                  {["Clinic", "Call", "Turn", "Budget", "Spent before", "From model", "To model", "Outcome", "Tripped at"].map((column) => (
                     <th key={column} scope="col" className="border-b border-zinc-800 px-2 py-1 font-medium uppercase tracking-[0.12em]">
                       {column}
                     </th>
@@ -335,7 +335,7 @@ export function BudgetConsole({
             </table>
           </div>
         ) : (
-          <p className="text-sm text-zinc-500">Session log is empty. A tripped call appends one structured row.</p>
+          <p className="text-sm text-zinc-400">Session log is empty. A tripped call appends one structured row.</p>
         )}
         {run?.sql ? (
           <pre className="mt-3 overflow-x-auto border border-zinc-800 bg-zinc-950 p-3 font-mono text-[11px] leading-5 text-zinc-300">{run.sql}</pre>

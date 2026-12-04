@@ -1,36 +1,68 @@
 # Clinic Sentinel
 
-Budget-aware clinical operations agent runtime with deterministic cost gates, payload checks, provider-state verification, and host allowlists.
+Runtime guardrails for clinical voice and CRM agents across budget, payload, external state, and outbound host control.
 
-## Run
+![Sentinel operations console](docs/assets/hero.png)
+
+## Run locally in under 2 minutes
 
 ```bash
 npm ci
 npm run dev
 ```
 
-## Test
+Open http://localhost:3000. No API keys or login are required. The app runs in deterministic demo mode: payloads are local clinical-like examples, and provider calls are represented by gate inputs rather than live external accounts.
+
+## Verify
 
 ```bash
-npm run check
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run smoke
 ```
 
-## Reproducible numbers
+`npm test` executes the deterministic self-check suite in `scripts/selfcheck.ts`. It currently contains 71 assertions across budget downgrades, handoff diffs, external-state verification, hostname denial, and the exported n8n workflow artifact.
 
-- `$0.19` budgeted fixture cost: `npm run check`
-- `$1.40` unmanaged fixture cost: `npm run check`
-- `4` allowlisted hosts: `npm run check`
+## Why this exists
 
+Clinical automation can overspend, invent patient details, report a booking that never reached the calendar, or send data to an unapproved host. Sentinel demonstrates four controls that decide whether model output is allowed to become patient-facing action.
 
----
+The repository does not attempt to be a CRM, a clinical decision system, or a compliance product. Its scope is the control layer around agent output.
 
-# Sentinel
+## System architecture
 
-Runtime guardrails for clinical voice and CRM agents. Four gates decide whether a turn, a memo, a booking, or an outbound call continues.
+```mermaid
+flowchart LR
+  UI[Operator console] --> API[Thin route handlers]
+  API --> Budget[Budget gate]
+  API --> Diff[Payload diff gate]
+  API --> State[External state gate]
+  API --> Hosts[Exact host allowlist]
+  Budget --> Audit[Audit rows]
+  Diff --> Writer[Blocked or released writer]
+  State --> Status[Verified status]
+  Hosts --> Decision[Allow or deny]
+```
 
-1. **Cent-budget circuit breaker.** Before every model call, cumulative cents plus the next turn must fit the clinic budget. If they do not, the turn finishes on the floor model and the reason is written down.
-2. **Payload diff.** Any number in the handoff memo must appear in the raw API payload. No payload, the run fails.
-3. **External state.** An agent cannot mark its own task done. Status flips only when a separate check finds the database row or the calendar event id.
-4. **Outbound allowlist.** The model asks `can_call(hostname)`. A plain function answers yes or no against a hand-typed host list. No wildcards.
+See `docs/ARCHITECTURE.md` and `docs/adr/` for boundaries and tradeoffs.
 
-No login. Health check: `GET /api/health`. Workflow download: `/sentinel-n8n-guardrails.json`.
+## Configuration
+
+| Variable | Required | Default | Purpose |
+|---|---:|---|---|
+| `SENTINEL_ALLOWED_ORIGINS` | No | empty | Comma-separated origins allowed to call JSON endpoints. Empty means same-origin browser use only. |
+| `SMOKE_PORT` | No | `3197` | Port used by `npm run smoke`. |
+
+## Layout
+
+| Path | Purpose |
+|---|---|
+| `lib/` | Pure gate logic and deterministic verification rules |
+| `app/` | Next.js routes, health endpoints, and pages |
+| `components/` | Operator consoles for each gate |
+| `scripts/selfcheck.ts` | Deterministic verification suite |
+| `scripts/smoke.mjs` | Boot-and-route smoke check |
+| `public/sentinel-n8n-guardrails.json` | Exported workflow artifact |
+| `docs/` | Architecture notes, ADRs, and visual proof |

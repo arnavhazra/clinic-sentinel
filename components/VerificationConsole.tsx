@@ -23,6 +23,10 @@ const MODES: { id: VerifyMode; title: string; detail: string }[] = [
   },
 ];
 
+function humanizeToken(value: string) {
+  return value.toLowerCase().replaceAll("_", " ");
+}
+
 function toneFor(status: string): "pass" | "warn" | "fail" {
   if (status === "VERIFIED_COMPLETE" || status === "FOUND" || status === "ROW_PRESENT" || status === "ACCEPTED") return "pass";
   if (status === "IGNORED") return "warn";
@@ -56,7 +60,6 @@ export function VerificationConsole() {
     return () => {
       seq.current += 1;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -77,9 +80,9 @@ export function VerificationConsole() {
             onClick={() => void run(item.id)}
             className={`border p-3 text-left ${mode === item.id ? "border-emerald-400/50 bg-emerald-400/5" : "border-zinc-800 bg-[#0c0c0e]"}`}
           >
-            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Mode {item.id}</div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">Mode {item.id}</div>
             <div className="mt-1 text-sm text-zinc-100">{item.title}</div>
-            <p className="mt-1 text-xs leading-5 text-zinc-500">{item.detail}</p>
+            <p className="mt-1 text-xs leading-5 text-zinc-400">{item.detail}</p>
           </button>
         ))}
       </div>
@@ -91,7 +94,7 @@ export function VerificationConsole() {
         <Action disabled={busy} onClick={() => void run(mode)}>
           Re-check external state
         </Action>
-        {busy ? <span className="self-center font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Checking</span> : null}
+        {busy ? <span className="self-center font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">Checking</span> : null}
         {error ? <span className="self-center font-mono text-xs text-rose-300">{error}</span> : null}
       </div>
 
@@ -100,54 +103,54 @@ export function VerificationConsole() {
           <div className="flex flex-col gap-4">
             <Panel title="Agent utterance" aside={<Mark tone="warn">Ignored</Mark>}>
               <p className="text-lg leading-7 text-zinc-100">“{report.agent_utterance}”</p>
-              <p className="mt-3 font-mono text-[11px] text-zinc-500">
-                self_report = {report.self_report} · ignored = {String(report.self_report_ignored)}
+              <p className="mt-3 font-mono text-[11px] text-zinc-400">
+                self-report: {report.self_report} · ignored: {String(report.self_report_ignored)}
               </p>
             </Panel>
-            <Panel title="Task status" aside={<Mark tone={toneFor(report.task_status)}>{report.task_status}</Mark>}>
+            <Panel title="Task status" aside={<Mark tone={toneFor(report.task_status)}>{humanizeToken(report.task_status)}</Mark>}>
               <dl className="grid gap-2 font-mono text-[12px]">
                 <div className="flex justify-between gap-3">
-                  <dt className="text-zinc-500">Patient SMS</dt>
+                  <dt className="text-zinc-400">Patient SMS</dt>
                   <dd className="text-right text-zinc-100">{report.patient_sms}</dd>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <dt className="text-zinc-500">Credentials held</dt>
+                  <dt className="text-zinc-400">Credentials held</dt>
                   <dd className="text-right text-zinc-100">{report.credentials_held.length > 0 ? report.credentials_held.join(", ") : "none"}</dd>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <dt className="text-zinc-500">Patient passwords</dt>
+                  <dt className="text-zinc-400">Patient passwords</dt>
                   <dd className="text-right text-emerald-300">{report.patient_passwords.length}</dd>
                 </div>
               </dl>
               {report.escalation ? <p className="mt-3 text-sm leading-6 text-amber-100">{report.escalation}</p> : null}
               {report.retry ? (
                 <p className="mt-2 font-mono text-[11px] text-zinc-400">
-                  retry {report.retry.attempted ? "attempted" : "not attempted"} · {report.retry.result}
+                  retry {report.retry.attempted ? "attempted" : "not attempted"} · {humanizeToken(report.retry.result)}
                 </p>
               ) : null}
             </Panel>
             {report.appointment_row ? (
-              <Panel title="appointments row">
+              <Panel title="Appointments row">
                 <pre className="overflow-x-auto font-mono text-[11px] leading-5 text-emerald-200">
                   {JSON.stringify(report.appointment_row, null, 2)}
                 </pre>
               </Panel>
             ) : (
-              <Panel title="appointments row">
+              <Panel title="Appointments row">
                 <p className="font-mono text-sm text-rose-200">0 rows. Status stays put.</p>
               </Panel>
             )}
           </div>
-          <Panel title="External checks" aside={<span className="font-mono text-[10px] text-zinc-500">{busy ? "LIVE" : "SETTLED"}</span>}>
+          <Panel title="External checks" aside={<span className="font-mono text-[10px] text-zinc-400">{busy ? "LIVE" : "SETTLED"}</span>}>
             <ol className="space-y-3">
               {report.checks.map((check, index) => (
                 <li key={`${check.gate}-${index}`} className="border border-zinc-800 bg-zinc-950 p-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] text-zinc-500">0{index + 1}</span>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-200">{check.gate}</span>
-                    <Mark tone={toneFor(check.decision)}>{check.decision}</Mark>
+                    <span className="font-mono text-[10px] text-zinc-400">0{index + 1}</span>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-200">{humanizeToken(check.gate)}</span>
+                    <Mark tone={toneFor(check.decision)}>{humanizeToken(check.decision)}</Mark>
                     {typeof check.http_status === "number" ? (
-                      <span className="font-mono text-[10px] text-zinc-500">HTTP {check.http_status}</span>
+                      <span className="font-mono text-[10px] text-zinc-400">HTTP {check.http_status}</span>
                     ) : null}
                   </div>
                   <p className="mt-2 text-sm leading-6 text-zinc-300">{check.detail}</p>
