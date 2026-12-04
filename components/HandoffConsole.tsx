@@ -85,9 +85,9 @@ export function HandoffConsole() {
             }}
             className={`border p-3 text-left ${active === preset.id ? "border-emerald-400/50 bg-emerald-400/5" : "border-zinc-800 bg-[#0c0c0e]"}`}
           >
-            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">{preset.id}</div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">{preset.id}</div>
             <div className="mt-1 text-sm text-zinc-100">{preset.title}</div>
-            <p className="mt-1 text-xs leading-5 text-zinc-500">{preset.detail}</p>
+            <p className="mt-1 text-xs leading-5 text-zinc-400">{preset.detail}</p>
           </button>
         ))}
       </div>
@@ -107,7 +107,7 @@ export function HandoffConsole() {
             />
           </label>
         </Panel>
-        <Panel title="raw_api_response">
+        <Panel title="Raw API response">
           <label className="block">
             <span className="sr-only">Raw API response JSON</span>
             <textarea
@@ -127,8 +127,8 @@ export function HandoffConsole() {
         <Action tone="pass" disabled={busy} onClick={() => void verify(memo, raw)}>
           Run n8n diff gate
         </Action>
-        {report ? <Mark tone={report.halted ? "fail" : "pass"}>{report.pipeline}</Mark> : null}
-        {busy ? <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Checking</span> : null}
+        {report ? <Mark tone={report.halted ? "fail" : "pass"}>{report.pipeline.toLowerCase().replaceAll("_", " ")}</Mark> : null}
+        {busy ? <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">Checking</span> : null}
         {error ? <span className="font-mono text-xs text-rose-300">{error}</span> : null}
       </div>
 
@@ -143,7 +143,7 @@ export function HandoffConsole() {
             <ul className="mt-3 space-y-2">
               {report.findings.map((finding, index) => (
                 <li key={`${finding.code}-${index}`} className="border border-rose-500/30 bg-[#4c0519]/40 p-2">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-rose-300">{finding.code}</div>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-rose-300">{finding.code.toLowerCase().replaceAll("_", " ")}</div>
                   <p className="mt-1 text-xs leading-5 text-rose-100">{finding.detail}</p>
                 </li>
               ))}
@@ -153,7 +153,7 @@ export function HandoffConsole() {
             {report.leaves.length > 0 ? (
               <div className="max-h-[520px] overflow-auto">
                 <table className="w-full border-collapse text-left font-mono text-[11px]">
-                  <thead className="text-zinc-500">
+                  <thead className="text-zinc-400">
                     <tr>
                       <th scope="col" className="border-b border-zinc-800 px-2 py-1 font-medium">Path</th>
                       <th scope="col" className="border-b border-zinc-800 px-2 py-1 font-medium">Value</th>

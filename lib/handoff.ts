@@ -188,7 +188,7 @@ export function verifyHandoff(memoInput: string, rawText: string | null): Handof
   const memo = normalize(memoInput ?? "");
   const spans = collectSpans(memo);
   const findings: HandoffFinding[] = [];
-  let leaves: Leaf[] = [];
+  const leaves: Leaf[] = [];
   let payload: unknown = null;
   let payloadError: "missing" | "invalid" | null = null;
 
